@@ -3,7 +3,7 @@ import { authRequest, getCurrentUser } from '../auth/authSession.js'
 import SiteHeader from './SiteHeader.jsx'
 import './my-paintings.css'
 
-function MyPaintingsPage({ onReturnToLogin }) {
+function MyPaintingsPage({ isSignedIn, onReturnToLogin }) {
   const [user, setUser] = useState(null)
   const [paintings, setPaintings] = useState([])
   const [maxPaintings, setMaxPaintings] = useState(4)
@@ -67,7 +67,7 @@ function MyPaintingsPage({ onReturnToLogin }) {
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
       <div className="page-shell">
-        <SiteHeader onReturnToLogin={onReturnToLogin} page="dashboard" />
+        <SiteHeader isSignedIn={isSignedIn} onReturnToLogin={onReturnToLogin} page="dashboard" />
         <main id="main-content">
           <section className="my-paintings-page" aria-labelledby="my-paintings-heading">
             <div className="content-wrap">

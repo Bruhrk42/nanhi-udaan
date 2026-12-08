@@ -1,12 +1,12 @@
 import PaintingGallery from './PaintingGallery.jsx'
 import SiteHeader from './SiteHeader.jsx'
 
-function PaintingGalleryPage({ onReturnToLogin }) {
+function PaintingGalleryPage({ isSignedIn, onReturnToLogin }) {
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
       <div className="page-shell">
-        <SiteHeader onReturnToLogin={onReturnToLogin} page="gallery" />
+        <SiteHeader isSignedIn={isSignedIn} onReturnToLogin={onReturnToLogin} page="gallery" />
         <main id="main-content">
           <PaintingGallery onReturnToLogin={onReturnToLogin} />
         </main>

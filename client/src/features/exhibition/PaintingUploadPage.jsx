@@ -12,7 +12,7 @@ function readImageAsDataUrl(file) {
   })
 }
 
-function PaintingUploadPage({ onReturnToLogin }) {
+function PaintingUploadPage({ isSignedIn, onReturnToLogin }) {
   const [user, setUser] = useState(null)
   const [checkingUser, setCheckingUser] = useState(true)
   const [authError, setAuthError] = useState('')
@@ -92,7 +92,7 @@ function PaintingUploadPage({ onReturnToLogin }) {
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
       <div className="page-shell">
-        <SiteHeader onReturnToLogin={onReturnToLogin} page="upload" />
+        <SiteHeader isSignedIn={isSignedIn} onReturnToLogin={onReturnToLogin} page="upload" />
         <main id="main-content">
           <section className="painting-upload-page" aria-labelledby="painting-upload-heading">
             <div className="content-wrap">

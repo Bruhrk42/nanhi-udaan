@@ -202,12 +202,12 @@ function SiteFooter() {
   )
 }
 
-function ExhibitionPage({ onReturnToLogin }) {
+function ExhibitionPage({ isSignedIn, onReturnToLogin }) {
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
       <div className="page-shell">
-        <SiteHeader onReturnToLogin={onReturnToLogin} />
+        <SiteHeader isSignedIn={isSignedIn} onReturnToLogin={onReturnToLogin} />
         <main id="main-content">
           <Hero />
           <EventStrip />

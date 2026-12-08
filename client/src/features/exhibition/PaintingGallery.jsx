@@ -5,6 +5,7 @@ import './painting-gallery.css'
 
 function PaintingGallery({ onReturnToLogin }) {
   const [paintings, setPaintings] = useState([])
+  const [authenticated, setAuthenticated] = useState(false)
   const [votedPaintingId, setVotedPaintingId] = useState(null)
   const [loading, setLoading] = useState(true)
   const [galleryError, setGalleryError] = useState('')
@@ -22,6 +23,7 @@ function PaintingGallery({ onReturnToLogin }) {
     try {
       const result = await authRequest('/api/paintings')
       setPaintings(result.paintings)
+      setAuthenticated(result.authenticated)
       setVotedPaintingId(result.votedPaintingId)
     } catch (error) {
       setGalleryError(error.message)
@@ -36,6 +38,7 @@ function PaintingGallery({ onReturnToLogin }) {
       .then((result) => {
         if (!active) return
         setPaintings(result.paintings)
+        setAuthenticated(result.authenticated)
         setVotedPaintingId(result.votedPaintingId)
       })
       .catch((error) => {
@@ -214,7 +217,11 @@ function PaintingGallery({ onReturnToLogin }) {
               <p className="painting-dialog-byline">A NANHI UDAAN ORIGINAL</p>
               <h2 id="painting-dialog-title">{selectedPainting.title}</h2>
               <p className="painting-dialog-artist">By {selectedPainting.artistName}</p>
-              {votedPaintingId ? (
+              {selectedPainting.isOwner ? (
+                <div className="painting-vote-status" role="status">
+                  You cannot vote for your own painting.
+                </div>
+              ) : votedPaintingId ? (
                 <div className="painting-vote-status" role="status">
                   {votedPaintingId === selectedPainting.id
                     ? (voteMessage || 'Your vote is recorded for this painting.')

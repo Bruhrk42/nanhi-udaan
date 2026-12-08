@@ -8,7 +8,7 @@ const links = [
   { label: 'Plan your visit', href: '#visit' },
 ]
 
-function SiteHeader({ onReturnToLogin, page = 'home' }) {
+function SiteHeader({ isSignedIn = false, onReturnToLogin, page = 'home' }) {
   const [menuOpen, setMenuOpen] = useState(false)
 
   const closeMenu = () => setMenuOpen(false)
@@ -48,9 +48,11 @@ function SiteHeader({ onReturnToLogin, page = 'home' }) {
         <a className="nav-cta" href="/upload" onClick={closeMenu}>
           Upload a painting <span aria-hidden="true">↗</span>
         </a>
-        <button className="nav-login" type="button" onClick={onReturnToLogin}>
-          Back to sign in <span aria-hidden="true">↗</span>
-        </button>
+        {!isSignedIn && (
+          <button className="nav-login" type="button" onClick={onReturnToLogin}>
+            Back to sign in <span aria-hidden="true">↗</span>
+          </button>
+        )}
       </nav>
     </header>
   )

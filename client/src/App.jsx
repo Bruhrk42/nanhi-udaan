@@ -14,6 +14,7 @@ import {
 
 function App() {
   const [hasAccess, setHasAccess] = useState(hasGuestPreview)
+  const [isSignedIn, setIsSignedIn] = useState(false)
   const [checkingSession, setCheckingSession] = useState(true)
 
   useEffect(() => {
@@ -22,6 +23,7 @@ function App() {
       .then((currentUser) => {
         if (active && currentUser) {
           setHasAccess(true)
+          setIsSignedIn(true)
         }
       })
       .catch((error) => console.error('Unable to restore the sign-in session:', error))
@@ -38,6 +40,7 @@ function App() {
     signOut().catch((error) => console.error('Unable to sign out:', error))
     endGuestPreview()
     setHasAccess(false)
+    setIsSignedIn(false)
   }
 
   if (checkingSession && !hasAccess) {
@@ -50,20 +53,21 @@ function App() {
       setHasAccess(true)
     }} onSignIn={() => {
       setHasAccess(true)
+      setIsSignedIn(true)
     }} />
   }
 
   const currentPath = window.location.pathname.replace(/\/+$/, '')
   if (currentPath === '/upload') {
-    return <PaintingUploadPage onReturnToLogin={returnToLogin} />
+    return <PaintingUploadPage isSignedIn={isSignedIn} onReturnToLogin={returnToLogin} />
   }
   if (currentPath === '/gallery') {
-    return <PaintingGalleryPage onReturnToLogin={returnToLogin} />
+    return <PaintingGalleryPage isSignedIn={isSignedIn} onReturnToLogin={returnToLogin} />
   }
   if (currentPath === '/my-paintings') {
-    return <MyPaintingsPage onReturnToLogin={returnToLogin} />
+    return <MyPaintingsPage isSignedIn={isSignedIn} onReturnToLogin={returnToLogin} />
   }
-  return <ExhibitionPage onReturnToLogin={returnToLogin} />
+  return <ExhibitionPage isSignedIn={isSignedIn} onReturnToLogin={returnToLogin} />
 }
 
 export default App

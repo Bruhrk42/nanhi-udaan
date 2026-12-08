@@ -189,12 +189,13 @@ export function createApp({
       const paintings = db.prepare(`
         SELECT paintings.id, paintings.title,
           CASE WHEN trim(users.name) = '' THEN 'Nanhi Udaan artist' ELSE users.name END AS artistName,
+          paintings.user_id = ? AS isOwner,
           paintings.created_at AS createdAt,
           (SELECT COUNT(*) FROM painting_votes WHERE painting_id = paintings.id) AS voteCount
         FROM paintings
         JOIN users ON users.id = paintings.user_id
         ORDER BY paintings.created_at DESC, paintings.id DESC
-      `).all()
+      `).all(req.user?.id ?? null)
       const vote = req.user
         ? db.prepare('SELECT painting_id FROM painting_votes WHERE user_id = ?').get(req.user.id)
         : null
@@ -205,6 +206,7 @@ export function createApp({
         votedPaintingId,
         paintings: paintings.map((painting) => ({
           ...painting,
+          isOwner: Boolean(painting.isOwner),
           imageUrl: `/api/paintings/${painting.id}/image`,
           hasVoted: painting.id === votedPaintingId,
         })),
@@ -329,8 +331,11 @@ export function createApp({
     }
 
     try {
-      const paintingExists = db.prepare('SELECT id FROM paintings WHERE id = ?').get(paintingId)
-      if (!paintingExists) return sendError(res, 404, 'Painting not found.')
+      const painting = db.prepare('SELECT id, user_id FROM paintings WHERE id = ?').get(paintingId)
+      if (!painting) return sendError(res, 404, 'Painting not found.')
+      if (painting.user_id === req.user.id) {
+        return sendError(res, 403, 'You cannot vote for your own painting.')
+      }
 
       const result = db.prepare(`
         INSERT INTO painting_votes (user_id, painting_id)
